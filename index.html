@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة منقولات زوجية</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- Libraries for Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app-bar">
+        <div class="app-bar-controls">
+            <button class="btn btn-secondary" onclick="openListsModal()" title="قوائمي (الحفظ)"><i
+                    class="fa-solid fa-folder-open"></i> قوائمي</button>
+            <button class="btn btn-secondary" onclick="createNewList()" title="قائمة جديدة"><i
+                    class="fa-solid fa-plus-square"></i> جديد</button>
+            <span id="save-status" style="font-size: 0.9em; color: #666; margin-right: 10px;"></span>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h1><i class="fa-solid fa-scroll"></i> قائمة منقولات زوجية</h1>
+            <div class="grand-total-card">
+                <span class="total-label">المجموع النهائي (الكلي)</span>
+                <span class="total-value" id="grand-total">0.00</span>
+                <span class="currency">ج.م</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-export" onclick="toggleExportMenu()">
+                <i class="fa-solid fa-file-export"></i> تصدير القائمة
+            </button>
+            <div class="export-menu" id="export-menu">
+                <button onclick="exportToExcel()"><i class="fa-solid fa-file-excel"></i> Excel</button>
+                <button onclick="exportToPDF()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                <button onclick="exportToWord()"><i class="fa-solid fa-file-word"></i> Word</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="categories-container">
+            <!-- Categories will be added here dynamically -->
+        </div>
+
+        <div class="add-category-wrapper">
+            <button class="btn btn-primary btn-lg" onclick="addCategory()">
+                <i class="fa-solid fa-plus"></i> إضافة قسم جديد
+            </button>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تأكيد الحذف</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>هل أنت متأكد من رغبتك في حذف هذا القسم وجميع محتوياته؟</p>
+                <p class="warning-text">لا يمكن التراجع عن هذا الإجراء.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">حذف القسم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lists Management Modal -->
+    <div id="lists-modal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">قوائمي المحفوظة</h3>
+            <div id="saved-lists-container"
+                style="max-height: 300px; overflow-y: auto; text-align: right; margin-bottom: 20px;">
+                <!-- Lists injected strings here -->
+                <p style="text-align: center; color: #777;">لا توجد قوائم محفوظة.</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="createNewList()">قائمة جديدة</button>
+                <button class="btn btn-secondary" onclick="closeListsModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

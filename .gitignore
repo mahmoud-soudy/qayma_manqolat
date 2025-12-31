@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Production
+dist/
+www/
+
+# Capacitor
+android/app/build/
+android/.gradle/
+android/local.properties
+
+# OS
+.DS_Store
+Thumbs.db
